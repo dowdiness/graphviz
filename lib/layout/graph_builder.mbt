@@ -50,16 +50,16 @@ fn collect_nodes_with_defaults(
       @parser.NodeStmt(node_id, attrs) => {
         let explicit : @hashset.HashSet[String] = Default::default()
         if extract_attr("label", attrs) is Some(_) {
-          explicit.add("label")
+          explicit.insert("label")
         }
         if extract_attr("color", attrs) is Some(_) {
-          explicit.add("color")
+          explicit.insert("color")
         }
         if extract_attr("fontcolor", attrs) is Some(_) {
-          explicit.add("fontcolor")
+          explicit.insert("fontcolor")
         }
         if extract_attr("fillcolor", attrs) is Some(_) {
-          explicit.add("fillcolor")
+          explicit.insert("fillcolor")
         }
         upsert_node(
           nodes,
@@ -110,8 +110,8 @@ fn merge_node_data(existing : NodeData, update : NodeData) -> NodeData {
   // Re-mentioning a node with new defaults should not erase a value that was
   // explicitly set earlier, so we track which attrs were set on the node itself.
   let merged_explicit : @hashset.HashSet[String] = Default::default()
-  existing.explicit_attrs.each(fn(k) { merged_explicit.add(k) })
-  update.explicit_attrs.each(fn(k) { merged_explicit.add(k) })
+  existing.explicit_attrs.each(fn(k) { merged_explicit.insert(k) })
+  update.explicit_attrs.each(fn(k) { merged_explicit.insert(k) })
   fn pick(
     key : String,
     update_val : String?,

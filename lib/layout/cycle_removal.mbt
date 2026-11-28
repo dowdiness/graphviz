@@ -26,11 +26,11 @@ fn remove_cycles(edges : Array[EdgeData]) -> (Array[EdgeData], Array[Bool]) {
   let seen_nodes : @hashset.HashSet[String] = Default::default()
   for edge in edges {
     if !seen_nodes.contains(edge.from) {
-      seen_nodes.add(edge.from)
+      seen_nodes.insert(edge.from)
       all_nodes.push(edge.from)
     }
     if !seen_nodes.contains(edge.to) {
-      seen_nodes.add(edge.to)
+      seen_nodes.insert(edge.to)
       all_nodes.push(edge.to)
     }
   }
