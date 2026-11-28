@@ -6,7 +6,3 @@ import {
   "moonbitlang/core/debug",
   "moonbitlang/core/hashset",
 }
-
-options(
-  is_main: false,
-)
