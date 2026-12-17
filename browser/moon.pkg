@@ -4,6 +4,4 @@ import {
   "dowdiness/graphviz/lib/svg",
 }
 
-options(
-  link: { "js": { "exports": [ "render_dot_to_svg" ] } },
-)
+pkgtype(kind: "foreign_library")
