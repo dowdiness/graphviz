@@ -2,6 +2,7 @@
 /// Render DOT string to SVG (for JavaScript FFI, browser-safe)
 /// Returns SVG string with dark theme, or empty string on error
 /// This version has no file I/O and no main function that auto-executes
+#export_name("render_dot_to_svg")
 pub fn render_dot_to_svg(dot_string : String) -> String {
   match @parser.parse_dot(dot_string) {
     Ok(graph) => {
